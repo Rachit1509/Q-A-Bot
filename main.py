@@ -22,15 +22,15 @@ sys.stderr = stderr_backup
 
 
 def initialize_system():
-    print("\n🚀 Initializing AmbedkarGPT Q&A System...")
+    print("\nInitializing AmbedkarGPT Q&A System...")
     print("-" * 50)
     
-    print("\n📖 Step 1: Loading speech.txt...")
+    print("\nStep 1: Loading speech.txt...")
     loader = TextLoader("speech.txt", encoding="utf-8")
     documents = loader.load()
     print(f"✓ Loaded {len(documents)} document(s)")
     
-    print("\n✂️  Step 2: Splitting text into chunks...")
+    print("\nStep 2: Splitting text into chunks...")
     text_splitter = CharacterTextSplitter(
         chunk_size=200,
         chunk_overlap=50,
@@ -39,14 +39,14 @@ def initialize_system():
     chunks = text_splitter.split_documents(documents)
     print(f"✓ Created {len(chunks)} text chunk(s)")
     
-    print("\n🧠 Step 3: Creating embeddings (this may take a moment)...")
+    print("\nStep 3: Creating embeddings (this may take a moment)...")
     embeddings = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2",
         model_kwargs={'device': 'cpu'}
     )
     print("✓ Embeddings model loaded")
     
-    print("\n💾 Step 4: Building vector store with ChromaDB...")
+    print("\nStep 4: Building vector store with ChromaDB...")
     persist_directory = "./chroma_db"
     
     stderr_backup = sys.stderr
@@ -61,7 +61,7 @@ def initialize_system():
     sys.stderr = stderr_backup
     print(f"✓ Vector store created with {len(chunks) * len(documents)} vectors")
     
-    print("\n🤖 Step 5: Connecting to Ollama LLM (Mistral 7B)...")
+    print("\nStep 5: Connecting to Ollama LLM (Mistral 7B)...")
     try:
         llm = Ollama(
             model="mistral",
@@ -69,14 +69,14 @@ def initialize_system():
         )
         print("✓ Ollama LLM initialized")
     except Exception as e:
-        print(f"❌ Error connecting to Ollama: {e}")
+        print(f"Error connecting to Ollama: {e}")
         print("\nPlease ensure Ollama is installed and running with Mistral:")
         print("  1. Install: curl -fsSL https://ollama.ai/install.sh | sh")
         print("  2. Pull model: ollama pull mistral")
         print("  3. Verify: ollama list")
         sys.exit(1)
     
-    print("\n🔗 Step 6: Building RAG pipeline...")
+    print("\nStep 6: Building RAG pipeline...")
     qa_chain = RetrievalQA.from_chain_type(
         llm=llm,
         chain_type="stuff",
@@ -89,14 +89,14 @@ def initialize_system():
     print("✓ QA chain ready")
     
     print("\n" + "=" * 50)
-    print("✅ System initialization complete!")
+    print("System initialization complete!")
     print("=" * 50)
     
     return qa_chain
 
 
 def ask_question(qa_chain, question):
-    print(f"\n❓ Question: {question}")
+    print(f"\nQuestion: {question}")
     print("-" * 50)
     
     try:
@@ -107,10 +107,10 @@ def ask_question(qa_chain, question):
         
         sys.stderr = stderr_backup
         
-        print(f"\n💬 Answer:\n{result['result']}")
+        print(f"\nAnswer:\n{result['result']}")
     
     except Exception as e:
-        print(f"❌ Error generating answer: {e}")
+        print(f"Error generating answer: {e}")
 
 
 def main():
@@ -121,28 +121,28 @@ def main():
     
     qa_chain = initialize_system()
     
-    print("\n\n🎯 You can now ask questions!")
+    print("\n\nYou can now ask questions!")
     print("Type 'quit', 'exit', or 'q' to end the session.\n")
     
     while True:
         try:
-            question = input("\n🙋 Your question: ").strip()
+            question = input("\nYour question: ").strip()
             
             if not question:
-                print("⚠️  Please enter a question.")
+                print("Please enter a question.")
                 continue
             
             if question.lower() in ['quit', 'exit', 'q']:
-                print("\n👋 Thank you for using AmbedkarGPT! Goodbye.")
+                print("\nThank you for using AmbedkarGPT! Goodbye.")
                 break
             
             ask_question(qa_chain, question)
         
         except KeyboardInterrupt:
-            print("\n\n👋 Session interrupted. Goodbye!")
+            print("\n\nSession interrupted. Goodbye!")
             break
         except EOFError:
-            print("\n\n👋 Session ended. Goodbye!")
+            print("\n\nSession ended. Goodbye!")
             break
 
 

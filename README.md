@@ -2,7 +2,7 @@
 
 A command-line Q&A system that answers questions based on Dr. B.R. Ambedkar's speech excerpt using RAG (Retrieval-Augmented Generation) architecture.
 
-## 📋 Project Overview
+## Project Overview
 
 This project demonstrates a functional RAG pipeline using:
 - **LangChain** for orchestration
@@ -12,15 +12,15 @@ This project demonstrates a functional RAG pipeline using:
 
 The system ingests text from `speech.txt`, creates embeddings, stores them in a local vector database, and uses semantic search to retrieve relevant context for answering user questions.
 
-## 🚀 Features
+## Features
 
-- ✅ Fully local execution (no API keys required)
-- ✅ Free and open-source components
-- ✅ Interactive command-line interface
-- ✅ Clean output without technical warnings
-- ✅ Well-documented and commented code
+- Fully local execution (no API keys required)
+- Free and open-source components
+- Interactive command-line interface
+- Clean output without technical warnings
+- Well-documented code
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 AmbedkarGPT-Intern-Task/
@@ -32,7 +32,7 @@ AmbedkarGPT-Intern-Task/
 └── chroma_db/          # Vector store (created on first run)
 ```
 
-## 🛠️ Prerequisites
+## Prerequisites
 
 Before running this project, ensure you have:
 
@@ -62,11 +62,11 @@ ollama list
 
 You should see `mistral` in the list of models.
 
-## 📦 Installation
+## Installation
 
 1. **Clone this repository:**
    ```bash
-   git clone https://github.com/yourusername/AmbedkarGPT-Intern-Task.git
+   git clone https://github.com/Rachit1509/AmbedkarGPT-Intern-Task.git
    cd AmbedkarGPT-Intern-Task
    ```
 
@@ -92,7 +92,7 @@ You should see `mistral` in the list of models.
    - Sentence-transformers (embeddings)
    - Ollama Python client
 
-## 🎯 Usage
+## Usage
 
 Run the application:
 
@@ -107,45 +107,47 @@ python main.py
   AmbedkarGPT - Command-line Q&A System
   Based on Dr. B.R. Ambedkar's speech excerpt
 ==================================================
-🚀 Initializing AmbedkarGPT Q&A System...
+
+Initializing AmbedkarGPT Q&A System...
 --------------------------------------------------
-📖 Step 1: Loading speech.txt...
-✓ Loaded 1 document(s)
 
-✂️  Step 2: Splitting text into chunks...
-✓ Created 5 text chunk(s)
+Step 1: Loading speech.txt...
+Loaded 1 document(s)
 
-🧠 Step 3: Creating embeddings (this may take a moment)...
-✓ Embeddings model loaded
+Step 2: Splitting text into chunks...
+Created 5 text chunk(s)
 
-💾 Step 4: Building vector store with ChromaDB...
-✓ Vector store created with 5 vectors
+Step 3: Creating embeddings (this may take a moment)...
+Embeddings model loaded
 
-🤖 Step 5: Connecting to Ollama LLM (Mistral 7B)...
-✓ Ollama LLM initialized
+Step 4: Building vector store with ChromaDB...
+Vector store created with 5 vectors
 
-🔗 Step 6: Building RAG pipeline...
-✓ QA chain ready
+Step 5: Connecting to Ollama LLM (Mistral 7B)...
+Ollama LLM initialized
+
+Step 6: Building RAG pipeline...
+QA chain ready
 
 ==================================================
-✅ System initialization complete!
+System initialization complete!
 ==================================================
 
 
-🎯 You can now ask questions!
+You can now ask questions!
 Type 'quit', 'exit', or 'q' to end the session.
 
-🙋 Your question: What is the real enemy according to the speech?
+Your question: What is the real enemy according to the speech?
 --------------------------------------------------
 
-💬 Answer:
+Answer:
 According to the speech, the real enemy is the belief in the shastras.
 
-🙋 Your question: quit
-👋 Thank you for using AmbedkarGPT! Goodbye.
+Your question: quit
+Thank you for using AmbedkarGPT! Goodbye.
 ```
 
-## 🔍 How It Works
+## How It Works
 
 1. **Document Loading**: Reads the speech from `speech.txt`
 2. **Text Splitting**: Breaks the text into smaller, overlapping chunks
@@ -157,7 +159,7 @@ According to the speech, the real enemy is the belief in the shastras.
    - Relevant chunks + your question are sent to Mistral 7B
    - The LLM generates an answer based on the context
 
-## 📝 Key Components Explained
+## Key Components Explained
 
 ### main.py
 - `initialize_system()`: Sets up the RAG pipeline
@@ -172,7 +174,7 @@ According to the speech, the real enemy is the belief in the shastras.
 - `Ollama`: LLM interface
 - `RetrievalQA`: Combines retrieval and generation
 
-## 🔧 Customization
+## Customization
 
 ### Adjust Chunk Size
 In `main.py`, modify:
@@ -198,7 +200,7 @@ llm = Ollama(
 )
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### "Ollama connection failed"
 - Ensure Ollama is running: `ollama serve`
@@ -216,7 +218,7 @@ llm = Ollama(
 - The first run downloads the embedding model (~80MB)
 - Subsequent runs will be faster
 
-## 📚 Dependencies
+## Dependencies
 
 - `langchain`: RAG pipeline orchestration
 - `langchain-community`: Community extensions
@@ -224,22 +226,22 @@ llm = Ollama(
 - `sentence-transformers`: Embedding models
 - `ollama`: Python client for Ollama
 
-## 🎓 Learning Resources
+## Learning Resources
 
 - [LangChain Documentation](https://python.langchain.com/)
 - [ChromaDB Documentation](https://docs.trychroma.com/)
 - [Ollama Documentation](https://ollama.ai/)
 - [RAG Concept Explained](https://www.pinecone.io/learn/retrieval-augmented-generation/)
 
-## 👤 Author
+## Author
 
 AI Intern Candidate for Kalpit Pvt Ltd
 
-## 📄 License
+## License
 
 This project is created as part of the hiring assignment for Kalpit Pvt Ltd, UK.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Speech excerpt from Dr. B.R. Ambedkar's "Annihilation of Caste"
 - LangChain team for the excellent framework
